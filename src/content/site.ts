@@ -84,6 +84,6 @@ export const about = {
 };
 
 export const contact = {
-  email: "kev00@naver.com",
-  github: { label: "github.com/kebin-523", href: "https://github.com/kebin-523" },
+  email: { label: "이메일", value: "kev00@naver.com", href: "mailto:kev00@naver.com" },
+  github: { label: "GitHub", value: "kebin-523", href: "https://github.com/kebin-523" },
 };

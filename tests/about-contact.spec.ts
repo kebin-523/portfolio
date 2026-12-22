@@ -19,10 +19,22 @@ test("연락: 이메일과 GitHub", async ({ page }) => {
   await page.goto("/");
   const sec = page.locator("#contact");
   await expect(sec.getByRole("heading", { level: 2 }).first()).toHaveText("연락. 다음 이야기를 기다립니다");
-  await expect(sec.getByRole("link", { name: "kev00@naver.com" })).toHaveAttribute("href", "mailto:kev00@naver.com");
-  const gh = sec.getByRole("link", { name: "github.com/kebin-523" });
+  const mail = sec.getByRole("link", { name: "이메일 · kev00@naver.com" });
+  await expect(mail).toHaveAttribute("href", "mailto:kev00@naver.com");
+  const gh = sec.getByRole("link", { name: "GitHub · kebin-523" });
   await expect(gh).toHaveAttribute("href", "https://github.com/kebin-523");
   await expect(gh).toHaveAttribute("target", "_blank");
+
+  // 버튼 모양: 높이 48px 이상, 이메일은 화이트 면 + 블랙 글자, GitHub는 블랙 면 + 화이트 글자 + 테두리
+  const style = (l: typeof mail) => l.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return { h: el.getBoundingClientRect().height, bg: s.backgroundColor, color: s.color, border: s.borderTopWidth };
+  });
+  const m = await style(mail), g = await style(gh);
+  expect(m.h).toBeGreaterThanOrEqual(48);
+  expect(g.h).toBeGreaterThanOrEqual(48);
+  expect(m).toMatchObject({ bg: "rgb(245, 245, 245)", color: "rgb(17, 17, 17)" });
+  expect(g).toMatchObject({ bg: "rgb(17, 17, 17)", color: "rgb(245, 245, 245)", border: "1px" });
 });
 
 test("상세: 여섯 단계 제목과 메뉴 복귀 링크", async ({ page }) => {

@@ -3,19 +3,51 @@
   border-top: 1px solid var(--line-on-black);
 }
 
-/* 링크: 글자색 그대로 + 밑줄 */
 .links {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   gap: var(--s-16);
   padding: 0;
   list-style: none;
-  font-size: var(--lead);
-  line-height: 1.5;
-  letter-spacing: -.01em;
 }
 
-.links a {
+/* 버튼: 높이 48px 이상, 모서리 4px */
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--s-8) var(--s-24);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
   font-weight: 500;
+  font-size: var(--body);
+  line-height: 1.5;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+/* 이메일: 화이트 면 + 블랙 글자 */
+.primary {
+  background: var(--white);
+  color: var(--black);
+}
+
+.primary:focus-visible {
+  outline-color: var(--white);
+  outline-offset: 2px;
+}
+
+/* GitHub: 블랙 면 + 화이트 글자 + 1px 구분선 */
+.secondary {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--line-on-black);
+}
+
+.secondary:hover {
+  border-color: var(--white);
+}
+
+.primary:hover {
   text-decoration: underline;
 }
