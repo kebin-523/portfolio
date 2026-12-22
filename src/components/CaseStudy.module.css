@@ -263,6 +263,44 @@
   max-height: 560px;
 }
 
+/* 결과 화면 여러 장: 같은 비율 틀에 위쪽부터, 아래에 캡션. 휴대폰에서는 한 장씩 */
+.shots {
+  display: grid;
+  gap: var(--s-16);
+}
+
+@media (min-width: 768px) {
+  .shots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.shotItem {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+}
+
+.shotFrame {
+  aspect-ratio: 9 / 16;
+  max-width: 100%;
+  border: 1px solid var(--line-on-black);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.shotFrame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.calloutText {
+  margin-top: var(--s-8);
+}
+
 /* 하단 이동 */
 .pager {
   display: flex;

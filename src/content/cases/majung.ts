@@ -84,12 +84,14 @@ export const majungCase: CaseStudy = {
       { label: "도착 시간 변경 시 재작업", value: "4단계 → 새로고침 1번" },
       { label: "계산·변환 로직 단위 테스트", value: "532건 통과 (11/2 기준)" },
     ],
-    image: {
-      src: "/projects/majung/result.png",
-      alt: "마중 항공편 상세 화면: 출발 시각 14:20과 바뀐 도착 시각(14:20 → 15:05) 안내, 보딩패스 모양 항공편 정보",
-      width: 375,
-      height: 715,
-    },
+    images: [
+      {
+        src: "/projects/majung/result.png",
+        alt: "마중 항공편 상세 화면: 출발 시각 14:20과 바뀐 도착 시각(14:20 → 15:05) 안내, 보딩패스 모양 항공편 정보",
+        width: 375,
+        height: 715,
+      },
+    ],
   },
 
   learned: {
@@ -112,5 +114,8 @@ export const majungCase: CaseStudy = {
     { label: "시연 영상 · 준비 중" },
   ],
 
-  next: { slug: "kokkok", name: "콕콕" },
+  pager: {
+    left: { href: "/", label: "← 홈으로" },
+    right: { href: "/projects/kokkok", label: "다음 프로젝트: 콕콕 →" },
+  },
 };

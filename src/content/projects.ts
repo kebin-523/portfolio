@@ -36,8 +36,6 @@ export const projects: Project[] = [
 
 export const comingSoon = { name: "Coming soon", oneLine: "다음 프로젝트를 준비하고 있습니다." };
 
-export const caseSteps = ["문제", "근거", "가설", "결정과 이유", "결과", "회고와 다음 단계"];
-
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }

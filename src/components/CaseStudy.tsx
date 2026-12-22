@@ -55,11 +55,17 @@ export function CaseStudy({ project, data }: { project: Project; data: CaseData 
               {i > 0 && " · "}
               <b className={styles.strong}>{c.label}</b> {c.text}
             </span>
-          ))}{" "}
-          {problem.story}
+          ))}
+          {problem.story && ` ${problem.story}`}
         </p>
-        <Stats items={problem.stats} className={styles.statsProblem} />
-        <p className={styles.caption}>{problem.source}</p>
+        {problem.stats && <Stats items={problem.stats} className={styles.statsProblem} />}
+        {problem.source && <p className={styles.caption}>{problem.source}</p>}
+        {problem.callout && (
+          <div className={styles.box}>
+            <h3 className={styles.itemTitle}>{problem.callout.title}</h3>
+            <p className={styles.calloutText}>{problem.callout.text}</p>
+          </div>
+        )}
       </Section>
 
       <Section title="내 역할 · 판단">
@@ -91,7 +97,7 @@ export function CaseStudy({ project, data }: { project: Project; data: CaseData 
       </Section>
 
       <Section title="결과">
-        <Stats items={result.stats} className={styles.statsResult} />
+        {result.stats && <Stats items={result.stats} className={styles.statsResult} />}
         <table className={styles.compare} data-compare>
           <tbody>
             {result.compare.map((r) => (
@@ -102,10 +108,24 @@ export function CaseStudy({ project, data }: { project: Project; data: CaseData 
             ))}
           </tbody>
         </table>
-        <div className={styles.shot}>
-          <Image src={result.image.src} alt={result.image.alt} width={result.image.width}
-            height={result.image.height} sizes="320px" />
-        </div>
+        {result.images.length === 1 ? (
+          <div className={styles.shot}>
+            <Image src={result.images[0].src} alt={result.images[0].alt} width={result.images[0].width}
+              height={result.images[0].height} sizes="320px" />
+          </div>
+        ) : (
+          <div className={styles.shots}>
+            {result.images.map((img) => (
+              <figure key={img.src} className={styles.shotItem}>
+                <div className={styles.shotFrame}>
+                  <Image src={img.src} alt={img.alt} width={img.width} height={img.height}
+                    sizes="(max-width: 767px) 90vw, 300px" />
+                </div>
+                {img.caption && <figcaption className={styles.caption}>{img.caption}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        )}
       </Section>
 
       <Section title="배운 점">
@@ -135,10 +155,11 @@ export function CaseStudy({ project, data }: { project: Project; data: CaseData 
       </Section>
 
       <nav className={styles.pager} aria-label="프로젝트 이동">
-        <Link href="/" className={`${button.button} ${button.secondary}`}>← 홈으로</Link>
-        <Link href={`/projects/${data.next.slug}`} className={`${button.button} ${button.secondary}`}>
-          다음 프로젝트: {data.next.name} →
-        </Link>
+        {[data.pager.left, data.pager.right].map((l) => (
+          <Link key={l.href} href={l.href} className={`${button.button} ${button.secondary}`}>
+            {l.label}
+          </Link>
+        ))}
       </nav>
     </article>
   );
