@@ -80,7 +80,7 @@ public/projects/        사이트에서 쓰는 이미지
 - [사이트 뼈대 설계](docs/superpowers/specs/2026-12-23-portfolio-skeleton-design.md) · [구현 계획](docs/superpowers/plans/2026-12-23-portfolio-skeleton.md)
 - [마중 케이스 상세 설계](docs/superpowers/specs/2026-12-23-majung-case-design.md)
 - [콕콕 케이스 상세 설계](docs/superpowers/specs/2026-12-23-kokkok-case-design.md)
-- [위임 로그](위임로그_김은빈.md): AI와 나눠 일한 방식과 검증 기록
+- [위임 로그](docs/위임로그/김은빈.md): AI와 나눠 일한 방식과 검증 기록
 
 ## 연락
 
