@@ -7,7 +7,7 @@ export type Project = {
   color: string; // CSS 변수
   result: { value: string; source: string };
   tags: string[];
-  images: { src: string; alt: string }[];
+  cover: { src: string; alt: string }; // 대표 이미지: 1920×1440, 바탕 투명
 };
 
 export const projects: Project[] = [
@@ -18,11 +18,7 @@ export const projects: Project[] = [
     color: "var(--kokkok)",
     result: { value: "2개 → 1개", source: "약속을 정할 때 쓰는 서비스: 단톡방 + 지도앱 → 링크 하나" },
     tags: ["사용자 흐름", "디자인 토큰", "AI 워크플로우"],
-    images: [
-      { src: "/projects/kokkok/1.png", alt: "콕콕 시간 정하기 화면: 추천 시간과 참여자별 가능 시간표" },
-      { src: "/projects/kokkok/2.png", alt: "콕콕 장소 정하기 화면: 지도와 카테고리별 장소 후보" },
-      { src: "/projects/kokkok/3.png", alt: "콕콕 당일 코스 화면: 지금 갈 곳이 강조된 시간순 코스" },
-    ],
+    cover: { src: "/projects/kokkok/cover.png", alt: "콕콕 장소 정하기 화면과 시간 정하기 화면" },
   },
   {
     slug: "majung",
@@ -34,11 +30,7 @@ export const projects: Project[] = [
       source: "항공편 검색부터 출발 시각 확인까지 걸린 시간(기존 방식 → 마중) · 과업 성공률 100%(11명)",
     },
     tags: ["문제 정의", "사용성 테스트", "정보 구조"],
-    images: [
-      { src: "/projects/majung/1.png", alt: "마중 홈 화면: 집에서 출발할 시간과 탑승객 항공편 정보" },
-      { src: "/projects/majung/2.png", alt: "마중 항공편 상세 화면: 출발 시각과 바뀐 도착 시각" },
-      { src: "/projects/majung/3.png", alt: "마중 항공편 고르기 화면: 검색된 항공편 4개" },
-    ],
+    cover: { src: "/projects/majung/cover.png", alt: "마중 홈 화면과 항공편 상세 화면" },
   },
 ];
 

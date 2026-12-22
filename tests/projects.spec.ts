@@ -23,10 +23,15 @@ test("프로젝트: 제목, 카드 순서, 링크, 성과", async ({ page }) => 
   await expect(soon.getByRole("link")).toHaveCount(0);
 });
 
-test("프로젝트: 실제 화면 이미지 6장이 모두 로드됨", async ({ page }) => {
+test("프로젝트: 카드마다 대표 이미지 한 장이 로드됨", async ({ page }) => {
   await page.goto("/");
+  for (const slug of ["kokkok", "majung"]) {
+    const img = page.locator(`#projects [data-project="${slug}"] img`);
+    await expect(img).toHaveCount(1);
+    await expect(img).toHaveAttribute("src", new RegExp(`projects%2F${slug}%2Fcover\\.png`));
+  }
   const imgs = page.locator("#projects [data-project] img");
-  await expect(imgs).toHaveCount(6);
+  await expect(imgs).toHaveCount(2);
   for (const img of await imgs.all()) {
     await img.scrollIntoViewIfNeeded();
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);

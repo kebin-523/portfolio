@@ -79,9 +79,14 @@ export function ProjectStack() {
                 </Link>
               </div>
               <div className={styles.gallery}>
-                {p.images.map((img) => (
-                  <Image key={img.src} src={img.src} alt={img.alt} width={375} height={790} sizes="170px" />
-                ))}
+                <Image
+                  src={p.cover.src}
+                  alt={p.cover.alt}
+                  width={1920}
+                  height={1440}
+                  sizes="(max-width: 760px) 90vw, 560px"
+                />
+
               </div>
             </div>
           </article>
