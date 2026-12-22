@@ -37,9 +37,9 @@ test("연락: 이메일과 GitHub", async ({ page }) => {
   expect(g).toMatchObject({ bg: "rgb(17, 17, 17)", color: "rgb(245, 245, 245)", border: "1px" });
 });
 
-test("상세: 여섯 단계 제목과 메뉴 복귀 링크", async ({ page }) => {
-  await page.goto("/projects/majung");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("마중");
+test("상세(케이스 내용이 아직 없는 콕콕): 여섯 단계 제목 뼈대와 메뉴 복귀 링크", async ({ page }) => {
+  await page.goto("/projects/kokkok");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("콕콕");
   await expect(page.locator("main h2")).toHaveText(["문제", "근거", "가설", "결정과 이유", "결과", "회고와 다음 단계"]);
   await page.getByRole("navigation", { name: "주요 메뉴" }).getByRole("link", { name: "프로젝트" }).click();
   await expect(page).toHaveURL(/\/#projects$/);

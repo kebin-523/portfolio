@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CaseStudy } from "@/components/CaseStudy";
+import { getCase } from "@/content/cases";
 import { caseSteps, getProject, projects } from "@/content/projects";
 import styles from "./page.module.css";
 
@@ -16,11 +18,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return project ? { title: `${project.name} · 김은빈`, description: project.oneLine } : {};
 }
 
-// 케이스 상세 뼈대: brand.md 8장 여섯 단계의 제목만. 본문은 나중에 채운다.
 export default async function ProjectPage({ params }: Props) {
-  const project = getProject((await params).slug);
+  const { slug } = await params;
+  const project = getProject(slug);
   if (!project) notFound();
 
+  const data = getCase(slug);
+  if (data) return <CaseStudy project={project} data={data} />;
+
+  // 케이스 내용이 아직 없으면 뼈대: brand.md 8장 여섯 단계의 제목만
   return (
     <article className={`container ${styles.page}`} style={{ "--c": project.color } as React.CSSProperties}>
       <header className={styles.header}>

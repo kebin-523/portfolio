@@ -1,0 +1,275 @@
+/* 케이스 상세. 회색 면 대신 1px 구분선, 모서리 4px. 프로젝트 색(--c)은 이미지 면과 24px 이상 숫자에만 */
+.page {
+  padding-top: calc(var(--nav-h) + var(--section-gap));
+  padding-bottom: var(--section-gap);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+}
+
+.eyebrow {
+  font-size: var(--caption);
+  line-height: 1.5;
+  color: var(--gray);
+}
+
+.title {
+  font-weight: 500;
+  font-size: var(--h1);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+
+.summary {
+  max-width: var(--measure);
+  font-size: var(--lead);
+  line-height: 1.5;
+  letter-spacing: -.01em;
+}
+
+/* 대표 이미지: 프로젝트 색 면 위에 바탕이 투명한 이미지. 휴대폰이 잘리지 않게 이미지 전체를 넣음 */
+.cover {
+  margin-top: var(--title-gap);
+  aspect-ratio: 4 / 3;
+  max-width: 100%;
+  background: var(--c);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .cover {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* 섹션: 왼쪽 이름, 오른쪽 내용. 휴대폰에서는 위아래 */
+.section {
+  display: grid;
+  gap: var(--s-16);
+  margin-top: var(--title-gap);
+  padding-top: var(--title-gap);
+  border-top: 1px solid var(--line-on-black);
+}
+
+@media (min-width: 768px) {
+  .section {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: var(--s-40);
+  }
+}
+
+.sectionTitle {
+  font-weight: 500;
+  font-size: var(--h2);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-24);
+  min-width: 0;
+}
+
+/* 본문 한 줄은 최대 640px */
+.body > p {
+  max-width: var(--measure);
+}
+
+.quote {
+  font-weight: 500;
+  font-size: var(--lead);
+  line-height: 1.5;
+  letter-spacing: -.01em;
+}
+
+.strong {
+  font-weight: 500;
+}
+
+.caption {
+  font-size: var(--caption);
+  line-height: 1.5;
+  color: var(--gray);
+}
+
+/* 숫자 카드 */
+.stats {
+  display: grid;
+  gap: var(--s-16);
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+  padding: var(--s-24);
+  border: 1px solid var(--line-on-black);
+  border-radius: var(--radius);
+}
+
+.stat strong {
+  font-weight: 500;
+  font-size: var(--h2);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: var(--c);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 단위(/ 5)는 작은 글자라 프로젝트 색 대신 회색 */
+.unit {
+  font-size: var(--caption);
+  color: var(--gray);
+  letter-spacing: 0;
+}
+
+.statLabel {
+  font-size: var(--caption);
+  line-height: 1.5;
+  color: var(--gray);
+}
+
+@media (min-width: 768px) {
+  .statsProblem {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .statsProblem .stat:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .statsResult {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 판단 4개 */
+.decisions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-24);
+}
+
+.itemTitle {
+  font-weight: 500;
+  font-size: var(--body);
+  line-height: 1.65;
+}
+
+/* AI가 한 것 / 내가 결정한 것 */
+.split {
+  display: grid;
+  gap: var(--s-16);
+}
+
+@media (min-width: 768px) {
+  .split {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.box {
+  padding: var(--s-24);
+  border: 1px solid var(--line-on-black);
+  border-radius: var(--radius);
+}
+
+.boxTitle {
+  margin-bottom: var(--s-16);
+  font-weight: 500;
+  font-size: var(--caption);
+  line-height: 1.5;
+  color: var(--gray);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+  padding-left: var(--s-16);
+}
+
+/* 비교표 */
+.compare {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1px solid var(--line-on-black);
+  border-radius: var(--radius);
+}
+
+.compare th,
+.compare td {
+  padding: var(--s-16) var(--s-24);
+  border-top: 1px solid var(--line-on-black);
+  vertical-align: top;
+}
+
+.compare tr:first-child th,
+.compare tr:first-child td {
+  border-top: 0;
+}
+
+.compare th {
+  text-align: left;
+  font-weight: 400;
+  color: var(--gray);
+}
+
+.compare td {
+  text-align: right;
+  font-weight: 500;
+}
+
+@media (max-width: 767px) {
+  .compare th,
+  .compare td {
+    display: block;
+    text-align: left;
+  }
+
+  .compare td {
+    padding-top: 0;
+    border-top: 0;
+  }
+}
+
+/* 결과 화면: 캡처 모서리 바깥이 검은색이라 블랙 면 + 1px 구분선 위에 둠 */
+.shot {
+  display: flex;
+  justify-content: center;
+  padding: var(--s-40);
+  border: 1px solid var(--line-on-black);
+  border-radius: var(--radius);
+}
+
+.shot img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 560px;
+}
+
+/* 하단 이동 */
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s-16);
+  margin-top: var(--title-gap);
+  padding-top: var(--title-gap);
+  border-top: 1px solid var(--line-on-black);
+}

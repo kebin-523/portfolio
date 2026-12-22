@@ -1,5 +1,6 @@
 import { contact, sectionTitles } from "@/content/site";
 import { SectionTitle } from "./SectionTitle";
+import button from "./Button.module.css";
 import styles from "./Contact.module.css";
 
 export function Contact() {
@@ -7,9 +8,9 @@ export function Contact() {
   return (
     <section id="contact" className={`container ${styles.section}`} aria-labelledby="contact-title">
       <SectionTitle id="contact-title" {...sectionTitles.contact} />
-      <ul className={styles.links}>
+      <ul className={button.row}>
         <li>
-          <a href={email.href} className={`${styles.button} ${styles.primary}`}>
+          <a href={email.href} className={`${button.button} ${button.primary}`}>
             {email.label} · {email.value}
           </a>
         </li>
@@ -18,7 +19,7 @@ export function Contact() {
             href={github.href}
             target="_blank"
             rel="noopener noreferrer"
-            className={`${styles.button} ${styles.secondary}`}
+            className={`${button.button} ${button.secondary}`}
           >
             {github.label} · {github.value}
           </a>
