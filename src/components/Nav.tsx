@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { site } from "@/content/site";
 import styles from "./Nav.module.css";
 
 const links = [
@@ -11,7 +12,7 @@ export function Nav() {
   return (
     <nav className={styles.nav} aria-label="주요 메뉴">
       <div className={`container ${styles.inner}`}>
-        <Link href="/" className={styles.name}>김은빈</Link>
+        <Link href="/" className={styles.name}>{site.navTitle}</Link>
         <ul className={styles.list}>
           {links.map((l) => (
             <li key={l.href}>

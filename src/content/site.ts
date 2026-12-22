@@ -3,6 +3,7 @@
 export const site = {
   name: "김은빈",
   role: "프로덕트 디자이너",
+  navTitle: "kebin's digging note", // 상단 메뉴 왼쪽
   oneLiner:
     "근거로 문제를 정하고, 결정마다 이유를 남기며, AI와 함께 실제로 작동하는 서비스까지 만드는 프로덕트 디자이너",
 };
