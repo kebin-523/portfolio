@@ -32,3 +32,18 @@ test("프로젝트: 실제 화면 이미지 6장이 모두 로드됨", async ({ 
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
   }
 });
+
+test("프로젝트: '케이스 스터디 보기' 커서가 마우스 끝을 8px 안쪽에 두고 따라다님", async ({ page }) => {
+  await page.goto("/");
+  for (const extra of [40, 300]) {
+    await page.evaluate((e) => scrollTo(0, document.getElementById("projects")!.offsetTop + e), extra);
+    await page.waitForTimeout(300);
+    await page.mouse.move(400, 500);
+    await page.mouse.move(420, 520, { steps: 5 });
+    const cur = page.locator("[data-case-cursor]");
+    await expect.poll(async () => {
+      const b = (await cur.boundingBox())!;
+      return Math.round(Math.hypot(b.x - 412, b.y - 512));
+    }, { timeout: 3000 }).toBeLessThanOrEqual(2);
+  }
+});

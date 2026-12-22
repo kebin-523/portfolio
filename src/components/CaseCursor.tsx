@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { createPortal } from "react-dom";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import styles from "./ProjectStack.module.css";
@@ -36,12 +37,15 @@ export function CaseCursor({ scope }: { scope: React.RefObject<HTMLElement | nul
     };
   });
 
-  return (
-    <div ref={ref} className={styles.cursor} aria-hidden="true">
+  // body에 직접 붙인다. 고정(pin)된 카드 더미 안에 두면 GSAP의 transform 때문에
+  // position: fixed가 화면이 아니라 카드 더미를 기준으로 잡혀 마우스와 멀어진다.
+  return createPortal(
+    <div ref={ref} className={styles.cursor} aria-hidden="true" data-case-cursor>
       케이스 스터디 보기
       <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5">
         <path d="M3 11 11 3M5 3h6v6" />
       </svg>
-    </div>
+    </div>,
+    document.body,
   );
 }

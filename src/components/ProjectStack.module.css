@@ -176,7 +176,9 @@
   align-items: center;
   gap: var(--s-8);
   padding: var(--s-8) var(--s-16);
-  margin: calc(var(--s-24) * -1) 0 0 calc(var(--s-24) * -1);
+  /* 마우스 끝이 라벨 왼쪽 위에서 안쪽으로 8px 들어옴. 커지고 작아지는 기준점도 마우스 끝 */
+  margin: calc(var(--s-8) * -1) 0 0 calc(var(--s-8) * -1);
+  transform-origin: var(--s-8) var(--s-8);
   border-radius: var(--radius);
   background: var(--black);
   color: var(--white);
