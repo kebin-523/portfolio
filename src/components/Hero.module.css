@@ -59,15 +59,27 @@
   color: var(--white);
 }
 
+/* 카드 3장을 묶는 상자. 메뉴 아래 공간의 정중앙에 놓고, 카드는 이 상자 안에서 자리를 잡는다 */
+.cards {
+  --w: clamp(240px, 26vw, 330px);
+  position: absolute;
+  left: 50%;
+  top: calc(var(--nav-h) + (100% - var(--nav-h)) / 2);
+  width: min(calc(100% - 2 * var(--gutter)), 900px);
+  height: min(560px, calc(100% - var(--nav-h) - var(--s-120)));
+  transform: translate(-50%, -50%);
+}
+
 /* 역량 카드: 면은 포인트 색, 글자는 블랙. 그림자 없음 */
 .card {
   position: absolute;
-  width: clamp(240px, 26vw, 330px);
+  width: var(--w);
   padding: var(--s-24);
   color: var(--black);
   border-radius: var(--radius);
   left: var(--x);
   top: var(--t);
+  bottom: var(--b, auto);
   opacity: 0;
   transform: translate3d(var(--fx), 110vh, 0) rotate(calc(var(--r) * 4));
   transition: transform .9s cubic-bezier(.22, 1.35, .4, 1), opacity .35s;
@@ -82,9 +94,10 @@
 .mint { background: var(--point-mint); }
 .lime { background: var(--point-lime); }
 
-.c1 { --x: calc(50% - min(38vw, 500px)); --t: 14%; --r: -6deg; --fx: -30vw; }
-.c2 { --x: calc(50% + min(8vw, 100px)); --t: 20%; --r: 5deg; --fx: 30vw; }
-.c3 { --x: calc(50% - min(14vw, 170px)); --t: 50%; --r: -2deg; --fx: 0px; }
+/* 상자 안 자리: 1번 왼쪽 위, 2번 오른쪽 조금 아래, 3번 가운데 아래 */
+.c1 { --x: 0px; --t: 0px; --r: -6deg; --fx: -30vw; }
+.c2 { --x: calc(100% - var(--w)); --t: var(--s-64); --r: 5deg; --fx: 30vw; }
+.c3 { --x: calc(50% - var(--w) / 2); --t: auto; --b: 0px; --r: -2deg; --fx: 0px; }
 
 .cardName {
   font-weight: 500;
@@ -153,8 +166,12 @@
 }
 
 @media (max-width: 640px) {
+  .cards {
+    --w: min(300px, 78vw);
+    height: min(600px, calc(100% - var(--nav-h) - var(--s-64)));
+  }
+
   .card {
-    width: min(300px, 78vw);
     padding: var(--s-16);
   }
 
@@ -162,9 +179,9 @@
     margin-top: var(--s-16);
   }
 
-  .c1 { --x: var(--s-16); --t: 12%; }
-  .c2 { --x: calc(100% - min(300px, 78vw) - var(--s-16)); --t: 36%; }
-  .c3 { --x: var(--s-24); --t: 60%; }
+  /* 휴대폰: 세 장이 위아래로 엇갈려 쌓임 */
+  .c2 { --t: 34%; }
+  .c3 { --x: var(--s-8); }
 
   .name {
     margin-top: var(--s-24);
@@ -195,6 +212,10 @@
   }
 
   .cards {
+    position: static;
+    width: auto;
+    height: auto;
+    transform: none;
     display: grid;
     gap: var(--s-16);
     max-width: var(--measure);

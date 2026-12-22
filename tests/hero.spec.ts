@@ -29,3 +29,28 @@ test("Hero: 스크롤 진행에 따라 카드가 한 장씩 붙음", async ({ pa
   await scrollTo(0.7);
   for (let i = 0; i < 3; i++) await expect(cards.nth(i)).toHaveAttribute("data-on", "true");
 });
+
+for (const [w, h] of [[1440, 900], [1280, 720], [375, 812]] as const) {
+  test(`Hero: 역량 카드 묶음이 메뉴 아래 화면 중앙에 옴 (${w}×${h})`, async ({ page }) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto("/");
+    await page.evaluate(() => {
+      const el = document.getElementById("hero")!;
+      window.scrollTo(0, el.offsetTop + (el.offsetHeight - innerHeight) * 0.7);
+    });
+    const cards = page.locator("#hero [data-card]");
+    for (let i = 0; i < 3; i++) await expect(cards.nth(i)).toHaveAttribute("data-on", "true");
+    await page.waitForTimeout(1200); // 0.9초 붙기 움직임이 끝날 때까지
+    const r = await page.evaluate(() => {
+      const bs = [...document.querySelectorAll("#hero [data-card]")].map((c) => c.getBoundingClientRect());
+      const nav = document.querySelector("nav")!.getBoundingClientRect().bottom;
+      const left = Math.min(...bs.map((b) => b.left)), right = Math.max(...bs.map((b) => b.right));
+      const top = Math.min(...bs.map((b) => b.top)), bottom = Math.max(...bs.map((b) => b.bottom));
+      return { dx: (left + right) / 2 - innerWidth / 2, dy: (top + bottom) / 2 - (nav + innerHeight) / 2, top, bottom, nav };
+    });
+    expect(Math.abs(r.dx), JSON.stringify(r)).toBeLessThanOrEqual(24);
+    expect(Math.abs(r.dy), JSON.stringify(r)).toBeLessThanOrEqual(24);
+    expect(r.top, "메뉴에 가리지 않음").toBeGreaterThanOrEqual(r.nav);
+    expect(r.bottom, "화면 아래로 넘치지 않음").toBeLessThanOrEqual(h);
+  });
+}
