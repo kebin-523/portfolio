@@ -1,0 +1,147 @@
+<title>김은빈 첫 화면</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+@font-face{font-family:"Pretendard Variable";font-weight:45 920;font-style:normal;font-display:swap;src:url(data:font/woff2;base64,{{FONT}}) format("woff2-variations")}
+/* 레이아웃: 화면 고정(360vh) 위에 Hero 세 줄, 스크롤에 따라 역량 카드 3장이 날아와 붙음 — 값은 DESIGN.md 9장 */
+:root{
+  color-scheme:dark;
+  --black:#111111;--white:#F5F5F5;--gray:#9A9A9A;
+  --line-on-black:rgb(245 245 245 / .16);--sub-on-white:rgb(17 17 17 / .64);
+  --point-pink:#FF9AE8;--point-mint:#37BEAC;--point-lime:#D8F068;
+  --font:"Pretendard Variable",Pretendard,system-ui,sans-serif;
+  --display:clamp(2.25rem,1.0625rem + 5.1vw,5rem);
+  --lead:clamp(1.125rem,1.07rem + .23vw,1.25rem);
+  --body:1rem;--caption:.875rem;
+  --s-8:8px;--s-16:16px;--s-24:24px;--s-40:40px;--s-64:64px;--s-120:120px;
+  --gutter:clamp(16px,4vw,40px);--radius:4px;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--black);color:var(--white);font:400 var(--body)/1.65 var(--font);overflow-x:clip;word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--white);outline-offset:2px}
+
+nav{position:fixed;inset:0 0 auto;z-index:20;background:var(--black);border-bottom:1px solid var(--line-on-black);padding-top:env(safe-area-inset-top,0px)}
+nav .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:64px;
+  padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+nav b{font-weight:500}
+nav ul{display:flex;gap:var(--s-24);list-style:none;margin:0;padding:0}
+nav a{display:inline-block;padding:var(--s-8) 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:transparent}
+nav a:hover{text-decoration-color:currentColor}
+
+.hero{height:360vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;place-items:center}
+.copy{text-align:center;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px));max-width:1240px}
+h1{margin:0;font-weight:500;font-size:var(--display);line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+h1 .row{display:block}
+.w{display:inline-block}
+.anim .w{opacity:0;transform:translateY(.4em);animation:up .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.04s)}
+@keyframes up{to{opacity:1;transform:none}}
+.name{margin:var(--s-40) 0 0;font-size:var(--lead);line-height:1.5;letter-spacing:-.01em;color:var(--gray)}
+.name b{font-weight:500;color:var(--white)}
+
+.card{position:absolute;width:clamp(240px,26vw,330px);padding:var(--s-24);color:var(--black);border-radius:var(--radius);
+  left:var(--x);top:var(--t);opacity:0;
+  transform:translate3d(var(--fx),110vh,0) rotate(calc(var(--r) * 4));
+  transition:transform .9s cubic-bezier(.22,1.35,.4,1),opacity .35s}
+.card.on{opacity:1;transform:translate3d(0,0,0) rotate(var(--r))}
+.card h2{margin:0;font-weight:500;font-size:var(--lead);line-height:1.5;letter-spacing:-.01em}
+.card h2 mark{background:var(--black);color:var(--white);padding:0 .2em;border-radius:var(--radius);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.card p{margin:var(--s-8) 0 0;font-size:var(--lead);line-height:1.5;letter-spacing:-.01em}
+.card small{display:block;margin-top:var(--s-40);font-size:var(--caption);line-height:1.5;color:var(--sub-on-white)}
+.c1{background:var(--point-pink);--x:calc(50% - min(38vw,500px));--t:14%;--r:-6deg;--fx:-30vw}
+.c2{background:var(--point-mint);--x:calc(50% + min(8vw,100px));--t:20%;--r:5deg;--fx:30vw}
+.c3{background:var(--point-lime);--x:calc(50% - min(14vw,170px));--t:50%;--r:-2deg;--fx:0px}
+
+.hint{position:absolute;bottom:var(--s-40);left:50%;transform:translateX(-50%);font-size:var(--caption);color:var(--gray);white-space:nowrap;transition:opacity .3s}
+.stage.started .hint{opacity:0}
+.dots{position:absolute;right:max(var(--gutter),env(safe-area-inset-right,0px));bottom:var(--s-40);display:flex;gap:var(--s-8);align-items:center}
+.dots span{width:8px;height:8px;border-radius:var(--radius);border:1px solid var(--gray);transition:background .3s,border-color .3s}
+.dots span.on{background:var(--white);border-color:var(--white)}
+
+.after{max-width:1240px;margin:0 auto;padding-block:var(--s-120);padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px));color:var(--gray);font-size:var(--caption);border-top:1px solid var(--line-on-black)}
+
+@media (max-width:640px){
+  .card{width:min(300px,78vw);padding:var(--s-16)}
+  .card small{margin-top:var(--s-16)}
+  .c1{--x:var(--s-16);--t:12%}
+  .c2{--x:calc(100% - min(300px,78vw) - var(--s-16));--t:36%}
+  .c3{--x:var(--s-24);--t:60%}
+  .name{margin-top:var(--s-24)}
+}
+
+/* 동작 줄이기: 움직임을 모두 끄고 카드 3장을 위아래로 펼침 */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .anim .w{opacity:1;transform:none}
+  .hero{height:auto}
+  .stage{position:static;height:auto;display:block;overflow:visible;padding-block:calc(64px + var(--s-120)) var(--s-64)}
+  .copy{margin:0 auto}
+  .cards{display:grid;gap:var(--s-16);max-width:640px;margin:var(--s-64) auto 0;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+  .card{position:static;width:auto;opacity:1;transform:none}
+  .hint,.dots{display:none}
+}
+</style>
+
+<nav aria-label="주요 메뉴"><div class="in">
+  <b>김은빈</b>
+  <ul><li><a href="#projects">프로젝트</a></li><li><a href="#about">소개</a></li><li><a href="#contact">연락</a></li></ul>
+</div></nav>
+
+<section class="hero" id="hero" aria-label="첫 화면">
+  <div class="stage" id="stage">
+    <div class="copy">
+      <h1 class="anim">
+        <span class="row"><span class="w" style="--i:0">근거로</span> <span class="w" style="--i:1">문제를</span> <span class="w" style="--i:2">정하고,</span></span>
+        <span class="row"><span class="w" style="--i:3">결정마다</span> <span class="w" style="--i:4">이유를</span> <span class="w" style="--i:5">남기며,</span></span>
+        <span class="row"><span class="w" style="--i:6">실제로</span> <span class="w" style="--i:7">작동하는</span> <span class="w" style="--i:8">서비스까지</span> <span class="w" style="--i:9">만듭니다.</span></span>
+      </h1>
+      <p class="name">프로덕트 디자이너 <b>김은빈</b></p>
+    </div>
+
+    <div class="cards">
+      <article class="card c1">
+        <h2><mark>흐름과 정보 구조 설계</mark></h2>
+        <p>사용자가 궁금해하는 순서대로 화면을 짜요.</p>
+        <small>기존 4단계 흐름을 입력 2단계로 줄임</small>
+      </article>
+      <article class="card c2">
+        <h2><mark>이유가 분명한 디자인 결정</mark></h2>
+        <p>대안을 비교하고, 고른 이유를 설명할 수 있어요.</p>
+        <small>히트맵 대신 추천 카드를 먼저 보여 줌</small>
+      </article>
+      <article class="card c3">
+        <h2><mark>디자인 기준의 문서화와 시스템화</mark></h2>
+        <p>기준을 문서와 토큰으로 만들어 끝까지 지켜요.</p>
+        <small>입력칸 테두리 문제를 토큰 단위로 고쳐 모든 입력칸에 반영</small>
+      </article>
+    </div>
+
+    <p class="hint">스크롤해서 대표 역량 보기</p>
+    <div class="dots" role="img" aria-label="대표 역량 진행"><span></span><span></span><span></span></div>
+  </div>
+</section>
+
+<p class="after" id="projects">여기서부터 프로젝트 섹션이 이어져요. 프로젝트 카드는 시안을 따로 만들었어요.</p>
+
+<script>
+{
+  const stage=document.getElementById('stage');
+  const hero=document.getElementById('hero');
+  const cards=[...stage.querySelectorAll('.card')];
+  const dots=[...stage.querySelectorAll('.dots span')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){cards.forEach(c=>c.classList.add('on'));}
+  else{
+    const steps=[0.14,0.38,0.62];
+    const onScroll=()=>{
+      const total=hero.offsetHeight-innerHeight;
+      const p=Math.min(1,Math.max(0,-hero.getBoundingClientRect().top/total));
+      cards.forEach((c,i)=>{const on=p>=steps[i];c.classList.toggle('on',on);dots[i].classList.toggle('on',on);});
+      stage.classList.toggle('started',p>0.02);
+    };
+    addEventListener('scroll',onScroll,{passive:true});
+    addEventListener('resize',onScroll);
+    onScroll();
+  }
+}
+</script>

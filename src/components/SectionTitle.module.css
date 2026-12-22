@@ -1,0 +1,21 @@
+.title {
+  margin-bottom: var(--title-gap);
+  font-weight: 500;
+  font-size: var(--h1);
+  line-height: 1.2;
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+
+.muted {
+  display: block;
+  color: var(--gray);
+}
+
+.main {
+  display: block;
+}
+
+.word {
+  display: inline-block;
+}

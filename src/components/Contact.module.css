@@ -1,0 +1,21 @@
+.section {
+  padding-block: var(--section-gap);
+  border-top: 1px solid var(--line-on-black);
+}
+
+/* 링크: 글자색 그대로 + 밑줄 */
+.links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+  padding: 0;
+  list-style: none;
+  font-size: var(--lead);
+  line-height: 1.5;
+  letter-spacing: -.01em;
+}
+
+.links a {
+  font-weight: 500;
+  text-decoration: underline;
+}

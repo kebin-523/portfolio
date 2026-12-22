@@ -1,0 +1,227 @@
+/* 프로젝트 카드 스택. 시안 mockups/projects.html */
+.list {
+  position: relative;
+  perspective: 1400px;
+  max-width: 1160px;
+  margin-inline: auto;
+  display: grid;
+  gap: var(--s-16);
+}
+
+.list[data-live] {
+  display: block;
+}
+
+/* z-index(앞 카드가 위)가 적용되려면 위치 지정이 필요 */
+.item {
+  position: relative;
+}
+
+.list[data-live] .item + .item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+/* 콕콕·마중: 면은 화이트, 글자는 블랙, 1px 구분선. 이미지 영역만 프로젝트 색 */
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--s-40);
+  height: min(600px, calc(100svh - 130px));
+  min-height: 480px;
+  padding: var(--card-pad);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--black);
+  border: 1px solid var(--line-on-white);
+  overflow: hidden;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+}
+
+.name {
+  font-weight: 500;
+  font-size: var(--h2);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+}
+
+.oneLine {
+  font-size: var(--lead);
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  max-width: var(--measure);
+}
+
+.result {
+  margin-top: var(--s-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+}
+
+.result strong {
+  font-weight: 500;
+  font-size: var(--h2);
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: var(--c);
+  font-variant-numeric: tabular-nums;
+}
+
+.result span {
+  font-size: var(--caption);
+  line-height: 1.5;
+  color: var(--sub-on-white);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+  margin-top: auto;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  font-size: var(--caption);
+  line-height: 1.5;
+  padding: 0 var(--s-8);
+  border-radius: var(--radius);
+  border: 1px solid var(--line-on-white);
+}
+
+.more {
+  position: relative;
+  z-index: 3;
+  align-self: flex-start;
+  padding-block: var(--s-8);
+  font-weight: 500;
+  text-decoration: underline;
+}
+
+.card .more:focus-visible {
+  outline-color: var(--black);
+}
+
+.gallery {
+  display: flex;
+  gap: var(--s-16);
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-24);
+  border-radius: var(--radius);
+  background: var(--c);
+  overflow: hidden;
+}
+
+.gallery img {
+  flex: 1;
+  width: 0;
+  max-width: 170px;
+  height: auto;
+  aspect-ratio: 9 / 19;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--radius);
+}
+
+.gallery img:nth-child(2) {
+  transform: translateY(-6%);
+}
+
+/* Coming soon: 블랙 면 + 화이트 점선. 링크·커서 없음 */
+.soon {
+  background: var(--black);
+  color: var(--white);
+  border: 1px dashed var(--white);
+}
+
+.soon .oneLine {
+  color: var(--gray);
+}
+
+.soon .gallery {
+  background: transparent;
+  border: 1px dashed var(--line-on-black);
+  color: var(--gray);
+  font-size: var(--h2);
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+
+.cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s-8);
+  padding: var(--s-8) var(--s-16);
+  margin: calc(var(--s-24) * -1) 0 0 calc(var(--s-24) * -1);
+  border-radius: var(--radius);
+  background: var(--black);
+  color: var(--white);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cursor svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (pointer: fine) {
+  .list[data-live] .card:not(.soon) {
+    cursor: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .card {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: var(--s-24);
+    height: auto;
+    min-height: 0;
+  }
+
+  .result {
+    margin-top: var(--s-8);
+  }
+
+  .tags {
+    margin-top: var(--s-8);
+  }
+
+  .gallery {
+    height: 240px;
+    padding: var(--s-16);
+  }
+
+  .gallery img {
+    max-width: 96px;
+  }
+
+  .soon .gallery {
+    height: 120px;
+  }
+}

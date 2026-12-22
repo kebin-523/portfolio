@@ -1,0 +1,41 @@
+/* 메뉴: 블랙 면 + 아래 구분선. 흐림 효과 없음 */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  background: var(--black);
+  border-bottom: 1px solid var(--line-on-black);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: var(--nav-h);
+}
+
+.name {
+  font-weight: 500;
+  text-decoration: none;
+  padding-block: var(--s-8);
+}
+
+.list {
+  display: flex;
+  gap: var(--s-24);
+  list-style: none;
+  padding: 0;
+}
+
+/* 링크: 글자색 그대로 + 밑줄(올렸을 때 보임). 색만으로 링크를 표시하지 않음 */
+.link {
+  display: inline-block;
+  padding-block: var(--s-8);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}

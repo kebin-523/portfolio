@@ -1,0 +1,92 @@
+/* 소개: 왼쪽 About, 오른쪽 도구 + AI 단계. 휴대폰에서는 위아래로 */
+.section {
+  padding-block: var(--section-gap);
+  border-top: 1px solid var(--line-on-black);
+}
+
+.grid {
+  display: grid;
+  gap: var(--title-gap);
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+  max-width: var(--measure);
+  font-size: var(--lead);
+  line-height: 1.5;
+  letter-spacing: -.01em;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-40);
+}
+
+.label {
+  font-weight: 500;
+  font-size: var(--lead);
+  line-height: 1.5;
+  letter-spacing: -.01em;
+  margin-bottom: var(--s-16);
+}
+
+/* 도구 태그: 4px, 1px 구분선 */
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-8);
+  padding: 0;
+  list-style: none;
+}
+
+.tools li {
+  font-size: var(--caption);
+  line-height: 1.5;
+  padding: var(--s-8) var(--s-16);
+  border: 1px solid var(--line-on-black);
+  border-radius: var(--radius);
+}
+
+/* AI 단계 상자: 면 대신 1px 구분선 */
+.box {
+  padding: var(--card-pad);
+  border: 1px solid var(--line-on-black);
+  border-radius: var(--radius);
+}
+
+.steps {
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-8);
+  padding-block: var(--s-16);
+  border-top: 1px solid var(--line-on-black);
+}
+
+.steps li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.steps li:last-child {
+  padding-bottom: 0;
+}
+
+.step {
+  font-size: var(--caption);
+  line-height: 1.5;
+  color: var(--gray);
+}

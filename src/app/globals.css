@@ -1,0 +1,134 @@
+/* DESIGN.md 9장 토큰. 색·크기·여백 값은 이 파일에서만 정의한다. */
+:root {
+  color-scheme: dark;
+
+  /* 기본색 */
+  --black: #111111;
+  --white: #F5F5F5;
+  --gray: #9A9A9A;
+  --line-on-black: rgb(245 245 245 / .16);
+  --line-on-white: rgb(17 17 17 / .16);
+  --sub-on-white: rgb(17 17 17 / .64);
+
+  /* 포인트 색: 첫 화면 역량 카드의 면에만 */
+  --point-pink: #FF9AE8;
+  --point-mint: #37BEAC;
+  --point-lime: #D8F068;
+
+  /* 프로젝트 색: 해당 카드와 상세 페이지에서만 */
+  --kokkok: #7B61FB;
+  --majung: #2F64FF;
+
+  /* 글꼴 */
+  --font: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+
+  /* 글자 크기: 모바일 375px → 데스크톱 1240px 사이에서 자연스럽게 커짐 */
+  --display: clamp(2.25rem, 1.0625rem + 5.1vw, 5rem);
+  --h1: clamp(2rem, 1.5625rem + 1.85vw, 3rem);
+  --h2: clamp(1.5rem, 1.28rem + .93vw, 2rem);
+  --lead: clamp(1.125rem, 1.07rem + .23vw, 1.25rem);
+  --body: 1rem;
+  --caption: .875rem;
+
+  /* 여백 */
+  --s-8: 8px;
+  --s-16: 16px;
+  --s-24: 24px;
+  --s-40: 40px;
+  --s-64: 64px;
+  --s-120: 120px;
+  --gutter: clamp(16px, 4vw, 40px);
+
+  --radius: 4px;
+
+  /* 위치별 여백(DESIGN.md 4장 표): 모바일 값, 768px 이상에서 데스크톱 값 */
+  --section-gap: var(--s-64);
+  --title-gap: var(--s-40);
+  --card-pad: var(--s-24);
+  --nav-h: var(--s-64);
+  --measure: 640px;
+  --max: 1240px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --section-gap: var(--s-120);
+    --title-gap: var(--s-64);
+    --card-pad: var(--s-40);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html {
+  scroll-padding-top: var(--nav-h);
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font: 400 var(--body) / 1.65 var(--font);
+  word-break: keep-all;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* 키보드 이동: 2px 외곽선, 블랙 위에서는 화이트 */
+:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+.skip {
+  position: absolute;
+  left: var(--s-16);
+  top: var(--s-8);
+  z-index: 100;
+  padding: var(--s-8) var(--s-16);
+  background: var(--white);
+  color: var(--black);
+  border-radius: var(--radius);
+  transform: translateY(-200%);
+}
+
+.skip:focus-visible {
+  transform: none;
+  outline-color: var(--black);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
